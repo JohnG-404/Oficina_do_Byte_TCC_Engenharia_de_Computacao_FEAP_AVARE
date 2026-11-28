@@ -201,6 +201,16 @@ public class InteractableItem : MonoBehaviour
 
     private void Start()
     {
+        // Plataforma falsa em cima de espinhos: "Deixar passar por baixo" só
+        // serviria pra quem está embaixo, ou seja, em cima dos espinhos, e lá
+        // a combinação bugava. A opção sai do painel dessa plataforma (vale
+        // mesmo se um builder colocar ela de volta na cena).
+        var plataforma = GetComponent<FakePlatform>();
+        if (plataforma != null && plataforma.TemEspinhosEmbaixo())
+        {
+            allowedConsequences = System.Array.FindAll(allowedConsequences, c => c != ConsequenceType.OneWayFromBelow);
+        }
+
         // Combinação predefinida da cena: não conta como "o jogador configurou"
         // (não avança o objetivo nem mostra a dica da primeira configuração).
         if (comecaConfigurado && !IsConfigured)

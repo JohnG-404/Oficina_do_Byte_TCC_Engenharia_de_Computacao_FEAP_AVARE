@@ -67,6 +67,8 @@ public class GuardaIA : MonoBehaviour
     [SerializeField] private float raioPerder = 9f;
     [Tooltip("Distância em que ele ataca (Perseguir → Atacar) e volta a perseguir (Atacar → Perseguir).")]
     [SerializeField] private float alcance = 1.1f;
+    [Tooltip("Modo Raycast: depois de perder o alvo de vista (ex: ele subiu numa plataforma), ignora esse alvo por esse tempo e volta a patrulhar pro lado contrário. Sem isso ele fica indo e voltando parado na borda da visão.")]
+    [SerializeField] private float tempoParaVoltarAVer = 2f;
     [Tooltip("O que bloqueia a visão no modo Raycast (paredes, chão, plataformas).")]
     [SerializeField] private LayerMask obstaculos = 1;
     [Tooltip("De onde sai a linha de visão, relativo ao centro do guarda.")]
@@ -118,6 +120,8 @@ public class GuardaIA : MonoBehaviour
     private float timerAtaque;
     private float tempoPreso;
     private float ultimoXFisica;
+    private Transform alvoPerdido;
+    private float ignorarPerdidoAte;
     private float velocidadeDesejadaX;
     private Coroutine soco;
     private Vector3 escalaVisual = Vector3.one;
@@ -206,6 +210,7 @@ public class GuardaIA : MonoBehaviour
     public void EsquecerAlvo()
     {
         alvo = null;
+        alvoPerdido = null;
         if (estadosMontados)
         {
             MudarEstado(Estado.Patrulhar);
@@ -291,8 +296,30 @@ public class GuardaIA : MonoBehaviour
             tempoPreso = 0f;
         }
 
+        // Perseguindo e parado contra algo (ex: o alvo em cima de uma parede
+        // baixa): para encostado, virado pro alvo, em vez de ficar andando
+        // sem sair do lugar. Volta a andar quando o alvo passa pro outro lado.
+        bool tentandoPerseguir = estado == Estado.Perseguir && Mathf.Abs(velocidadeDesejadaX) > 0.01f && !Pausado;
+        if (tentandoPerseguir && Mathf.Abs(x - ultimoXFisica) < 0.002f)
+        {
+            tempoEmpurrando += Time.fixedDeltaTime;
+            if (tempoEmpurrando >= TempoEmpurrandoParaParar)
+            {
+                direcaoBloqueada = Mathf.Sign(velocidadeDesejadaX);
+                tempoEmpurrando = 0f;
+            }
+        }
+        else
+        {
+            tempoEmpurrando = 0f;
+        }
+
         ultimoXFisica = x;
     }
+
+    private const float TempoEmpurrandoParaParar = 0.25f;
+    private float tempoEmpurrando;
+    private float direcaoBloqueada;
 
     // Transições (o que o puzzle 2 monta; a percepção vem do puzzle 3).
     private void Decidir()
@@ -313,6 +340,13 @@ public class GuardaIA : MonoBehaviour
             case Estado.Perseguir:
                 if (!AlvoValido(alvo) || Perde(alvo))
                 {
+                    if (AlvoValido(alvo) && percepcao == Percepcao.Raycast && DistanciaAte(alvo) <= raioPerder)
+                    {
+                        // Perdeu só a linha de visão (o alvo continua perto,
+                        // atrás ou em cima de algo). Sem esta pausa ele via de
+                        // novo um passo depois e ficava indo e voltando no lugar.
+                        DesistirPorUmTempo(alvo);
+                    }
                     alvo = null;
                     MudarEstado(Estado.Patrulhar);
                 }
@@ -365,6 +399,20 @@ public class GuardaIA : MonoBehaviour
         }
     }
 
+    // Ignora quem acabou de sumir da vista por um tempo e patrulha pro ponto
+    // mais longe dele, pra se afastar em vez de voltar direto pra borda.
+    private void DesistirPorUmTempo(Transform perdido)
+    {
+        alvoPerdido = perdido;
+        ignorarPerdidoAte = Time.time + tempoParaVoltarAVer;
+
+        if (pontoA != null && pontoB != null)
+        {
+            float x = IAVisao.Centro(perdido).x;
+            indoParaB = Mathf.Abs(pontoB.position.x - x) >= Mathf.Abs(pontoA.position.x - x);
+        }
+    }
+
     /// <summary>IrEntre(A, B): anda até um ponto e, ao chegar, vira pro outro.</summary>
     private float IrEntre()
     {
@@ -393,7 +441,23 @@ public class GuardaIA : MonoBehaviour
         }
 
         float dx = IAVisao.Centro(t).x - transform.position.x;
-        return Mathf.Abs(dx) > 0.05f ? Mathf.Sign(dx) * velocidadePerseguir : 0f;
+        if (Mathf.Abs(dx) <= 0.05f)
+        {
+            return 0f;
+        }
+
+        float direcao = Mathf.Sign(dx);
+        if (direcaoBloqueada != 0f)
+        {
+            if (direcao == direcaoBloqueada)
+            {
+                // Bloqueado desse lado (ver FixedUpdate): espera encostado.
+                return 0f;
+            }
+            direcaoBloqueada = 0f;
+        }
+
+        return direcao * velocidadePerseguir;
     }
 
     /// <summary>CausarDano(1): o mesmo TakeDamage que as armadilhas usam.</summary>
@@ -454,6 +518,8 @@ public class GuardaIA : MonoBehaviour
 
         Estado anterior = estado;
         estado = novo;
+        direcaoBloqueada = 0f;
+        tempoEmpurrando = 0f;
 
         if (novo == Estado.Atacar)
         {
@@ -511,6 +577,11 @@ public class GuardaIA : MonoBehaviour
         foreach (Transform c in candidatos)
         {
             if (!AlvoValido(c) || !Ve(c))
+            {
+                continue;
+            }
+
+            if (c == alvoPerdido && Time.time < ignorarPerdidoAte)
             {
                 continue;
             }
