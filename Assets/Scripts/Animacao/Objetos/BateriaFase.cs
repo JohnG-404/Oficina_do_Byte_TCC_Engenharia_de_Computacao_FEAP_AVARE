@@ -18,6 +18,12 @@ public class BateriaFase : MonoBehaviour
     [SerializeField] private Transform porta;
     [SerializeField] private float distanciaAviso = 3f;
 
+    [Header("Contador no HUD")]
+    [Tooltip("Zona de câmera da sala das alavancas: o contador \"BATERIA 0/2\" aparece na primeira vez que o jogador entra nela. Vazio = procura a CameraZona da cena.")]
+    [SerializeField] private CameraZona salaDasAlavancas;
+    [Tooltip("Segundos que o contador fica na tela depois das duas alavancas, antes de sumir.")]
+    [SerializeField] private float segundosContadorCheio = 3f;
+
     [TextArea(2, 4)]
     [SerializeField] private string[] falasPrimeiraCarga =
     {
@@ -47,11 +53,17 @@ public class BateriaFase : MonoBehaviour
     private Transform jogador;
     private bool avisouCheia;
 
+    private BateriaHUD hud;
+    private GameObject placaVida;
+    private bool hudTentado;
+    private float tempoCheio;
+
     private void Start()
     {
         if (animator != null && animator.isActiveAndEnabled) animator.SetInteger(ParamCarga, 0);
         var p = FindAnyObjectByType<AnimacaoPlayerFisica>();
         if (p != null) jogador = p.transform;
+        if (salaDasAlavancas == null) salaDasAlavancas = FindAnyObjectByType<CameraZona>();
     }
 
     /// <summary>Soma 1 na carga. <paramref name="alavanca"/>, se vier, junta as falas dela às da bateria.</summary>
@@ -75,6 +87,64 @@ public class BateriaFase : MonoBehaviour
         if (animator != null && animator.isActiveAndEnabled) animator.SetInteger(ParamCarga, Carga);
     }
 
+    /// <summary>
+    /// Contador "BATERIA 0/2" abaixo da placa VIDA: aparece quando o jogador
+    /// entra na sala das alavancas, some junto com a placa (painéis e puzzles
+    /// a escondem) e, com as duas alavancas, fica alguns segundos verde e sai.
+    /// </summary>
+    private void AtualizarHud()
+    {
+        if (salaDasAlavancas == null || !salaDasAlavancas.JaEntrou)
+        {
+            return;
+        }
+
+        if (hud == null)
+        {
+            if (hudTentado)
+            {
+                return;
+            }
+
+            hudTentado = true;
+            RectTransform placa = AcharPlacaVida();
+            if (placa == null)
+            {
+                return;
+            }
+
+            placaVida = placa.gameObject;
+            hud = BateriaHUD.Criar(placa, cargaMaxima);
+            hud.Alpha = 0f;
+        }
+
+        hud.Definir(Carga);
+        if (CargaCompleta)
+        {
+            tempoCheio += Time.unscaledDeltaTime;
+        }
+
+        bool visivel = placaVida != null && placaVida.activeInHierarchy && tempoCheio < segundosContadorCheio;
+        hud.gameObject.SetActive(placaVida != null && placaVida.activeInHierarchy && (visivel || hud.Alpha > 0f));
+        hud.Alpha = Mathf.MoveTowards(hud.Alpha, visivel ? 1f : 0f, Time.unscaledDeltaTime / 0.3f);
+    }
+
+    /// <summary>A placa VIDA que está na tela (a da HeartHealthUI ativa).</summary>
+    private static RectTransform AcharPlacaVida()
+    {
+        foreach (HeartHealthUI vida in FindObjectsByType<HeartHealthUI>())
+        {
+            for (Transform t = vida.transform; t != null; t = t.parent)
+            {
+                if (t.name == "PlacaVida" && t.gameObject.activeInHierarchy)
+                {
+                    return (RectTransform)t;
+                }
+            }
+        }
+        return null;
+    }
+
     private static string[] Juntar(string[] a, string[] b)
     {
         if (b == null) return a;
@@ -85,6 +155,8 @@ public class BateriaFase : MonoBehaviour
 
     private void Update()
     {
+        AtualizarHud();
+
         AnimacaoLevelFlow flow = AnimacaoLevelFlow.Instance;
         if (flow == null)
         {

@@ -163,6 +163,26 @@ public class FakePlatform : MonoBehaviour
         if (sr != null) sr.color = new Color(1f, 1f, 1f, 0.75f);
     }
 
+    /// <summary>
+    /// Tem uma fileira de espinhos logo embaixo (até 3 unidades)? Aí "Deixar
+    /// passar por baixo" não entra no painel (ver InteractableItem.Start).
+    /// </summary>
+    public bool TemEspinhosEmbaixo()
+    {
+        Collider2D proprio = col != null ? col : GetComponent<Collider2D>();
+        if (proprio == null) return false;
+
+        const float alcance = 3f;
+        Bounds b = proprio.bounds;
+        Collider2D[] achados = Physics2D.OverlapBoxAll(
+            new Vector2(b.center.x, b.min.y - alcance * 0.5f), new Vector2(b.size.x, alcance), 0f);
+        foreach (Collider2D c in achados)
+        {
+            if (c != null && c.GetComponentInParent<EspinhosContinuos>() != null) return true;
+        }
+        return false;
+    }
+
     /// <summary>Sobe, e depois volta sozinha pro ponto inicial.</summary>
     public void BounceAndReturn()
     {
