@@ -1,6 +1,21 @@
 # Oficina do Byte
 
-Jogo educativo 2D de plataforma feito na Unity, em que o jogador aprende os fundamentos de criação de jogos (física, interação, animação e inteligência artificial) montando, peça por peça, o código e os componentes que fazem a fase funcionar. O guia ao longo das fases é o **Prof Byte**.
+**Um jogo de plataforma 2D em que o aluno aprende a criar jogos montando, peça por peça, o código que faz cada fase funcionar.**
+
+| | |
+|---|---|
+| ![Puzzle da fase Física: peças de código para encaixar no script do jogador](docs/imagens/fisica-puzzle.png) | ![Painel da fase Interação: escolha da ação e da consequência de uma porta](docs/imagens/interacao-painel.png) |
+| Física: encaixar o código do movimento | Interação: ligar uma ação a uma consequência |
+| ![Fase Interação e Vida: laser, barra de vida e fala do Prof Byte](docs/imagens/interacao-vida.png) | ![Oficina de Animação: quadros de uma lâmpada na linha do tempo](docs/imagens/oficina-animacao.png) |
+| Interação e Vida: dano e barra de vida | Animação: ordenar os quadros |
+| ![Puzzle do Animator: estados e transições do jogador](docs/imagens/animator.png) | ![Fase final de IA: jogador, aliado e guarda em patrulha](docs/imagens/ia-guarda-aliado.png) |
+| Animator: estados e transições | IA: guarda e aliado |
+
+**Baixar:** o instalador para Windows 64 bits fica na página de [Releases](https://github.com/JohnG-404/Oficina_do_Byte_TCC_Engenharia_de_Computacao_FEAP_AVARE/releases). Enquanto não houver uma versão publicada lá, veja [como gerar o executável e o instalador](#como-gerar-o-executável-e-o-instalador).
+
+**Para professores:** o [guia do professor](docs/guia-do-professor.md) explica como preparar os computadores, usar o jogo em aula e exportar os resultados.
+
+O jogo é feito na Unity e ensina os fundamentos de criação de jogos: física, interação, animação e inteligência artificial. O guia ao longo das fases é o **Prof Byte**.
 
 Trabalho de Conclusão de Curso de Engenharia de Computação da **FEAP Avaré** (2026).
 
@@ -8,8 +23,9 @@ Trabalho de Conclusão de Curso de Engenharia de Computação da **FEAP Avaré**
 |---|---|
 | **Desenvolvimento** | Guilherme Monteiro da Luz, João Gabriel Pereira Cardozo |
 | **Orientação** | Nicolas Antonio Messias dos Santos Colloca |
+| **Coorientação** | Danilo de Oliveira |
 | **Instituição** | FEAP Avaré |
-| **Versão** | 1.2 |
+| **Versão** | 1.6 |
 | **Plataforma** | Windows 64 bits |
 
 ## Sumário
@@ -83,7 +99,7 @@ O tempo em que o jogo fica pausado ou com a janela fora de foco não conta como 
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/JohnG-404/Oficina_do_Byte_TCC_Engenharia_de_Computa-o_FEAP_AVAR-.git
+   git clone https://github.com/JohnG-404/Oficina_do_Byte_TCC_Engenharia_de_Computacao_FEAP_AVARE.git
    ```
 2. No Unity Hub, clique em **Add → Add project from disk** e escolha a pasta clonada.
 3. Abra com a versão 6000.5.7f1. Na primeira abertura a Unity recria a pasta `Library/`, o que leva alguns minutos.
@@ -108,7 +124,7 @@ O instalador é feito com o **Inno Setup 6** a partir do script `Instalador/Ofic
 
 1. Gere o executável (passo anterior).
 2. Abra `Instalador/OficinaDoByte.iss` no Inno Setup e use **Build → Compile** (Ctrl+F9).
-3. O instalador sai em `Instalador/Saida/OficinaDoByte_Instalador_1.2.exe`.
+3. O instalador sai em `Instalador/Saida/OficinaDoByte_Instalador_1.6.exe`.
 
 O instalador está em português, não pede senha de administrador (instala na pasta do usuário, com opção de instalar para todos), cria atalho no menu Iniciar e, se o usuário quiser, na Área de Trabalho. Ao desinstalar, os saves e registros dos alunos **não** são apagados.
 
@@ -175,6 +191,7 @@ Assets/
 └── Prefabs/, Settings/, UI Toolkit/, TextMesh Pro/
 Instalador/        script do Inno Setup e ícone
 Packages/          manifesto de pacotes da Unity
+docs/              guia do professor, créditos, imagens, licenças das fontes e passo a passo da release
 ProjectSettings/   configurações do projeto
 ```
 
@@ -182,9 +199,12 @@ Várias telas e cenas são montadas por ferramentas do menu **Tools** no Editor 
 
 ## Créditos de arte e áudio
 
-- **Músicas e efeitos sonoros**: gerados por síntese em código feito para o projeto, sem direitos autorais de terceiros (OGG Vorbis, 44,1 kHz). O som de digitação dos diálogos (`Assets/Resources/Audio/SFX/typewriter_*.wav`): *a preencher — origem e licença.*
-- **Sprites e tilesets** (`Assets/Images/Packs`, `Assets/Art`): *a preencher — origem e licença dos pacotes de arte.*
-- **Fontes**: *a preencher — fontes usadas no TextMesh Pro e suas licenças.*
+- **Músicas e efeitos sonoros**: gerados por síntese em código feito para o projeto, sem direitos autorais de terceiros (OGG Vorbis, 44,1 kHz). O som de digitação dos diálogos (`Assets/Resources/Audio/SFX/typewriter_*.wav`): *origem e licença a confirmar pelos autores.*
+- **Uso de inteligência artificial**: parte da arte foi feita com ferramentas de IA. A imagem do Prof Byte foi gerada no ChatGPT (OpenAI). Outras 101 imagens, a maioria de interface, foram fornecidas pelo Claude (Anthropic), que pode tê-las criado ou modificado, segundo o registro gravado nos próprios arquivos.
+- **Demais sprites e tilesets** (`Assets/Images/Packs`, `Assets/Art`, `Assets/Anim`): *origem e licença a confirmar pelos autores.*
+- **Fontes**: [Baloo 2](https://github.com/EkType/Baloo2), [Nunito](https://github.com/googlefonts/nunito), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) e [Liberation Sans](https://github.com/liberationfonts/liberation-fonts), todas sob a SIL Open Font License 1.1. Os textos das licenças estão em [`docs/licencas`](docs/licencas) e, no caso da Liberation Sans, junto da fonte em `Assets/TextMesh Pro/Fonts`.
+
+O [inventário de créditos](docs/creditos.md) detalha cada pasta: o que tem origem comprovada e o que falta confirmar.
 
 ## Licença
 
