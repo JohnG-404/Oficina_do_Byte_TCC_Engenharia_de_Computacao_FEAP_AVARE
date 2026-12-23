@@ -191,7 +191,7 @@ Assets/
 └── Prefabs/, Settings/, UI Toolkit/, TextMesh Pro/
 Instalador/        script do Inno Setup e ícone
 Packages/          manifesto de pacotes da Unity
-docs/              guia do professor, imagens, licenças das fontes e passo a passo da release
+docs/              guia do professor, créditos, imagens, licenças das fontes e passo a passo da release
 ProjectSettings/   configurações do projeto
 ```
 
@@ -199,9 +199,12 @@ Várias telas e cenas são montadas por ferramentas do menu **Tools** no Editor 
 
 ## Créditos de arte e áudio
 
-- **Músicas e efeitos sonoros**: gerados por síntese em código feito para o projeto, sem direitos autorais de terceiros (OGG Vorbis, 44,1 kHz). O som de digitação dos diálogos (`Assets/Resources/Audio/SFX/typewriter_*.wav`): *a preencher — origem e licença.*
-- **Sprites e tilesets** (`Assets/Images/Packs`, `Assets/Art`): *a preencher — origem e licença dos pacotes de arte.*
+- **Músicas e efeitos sonoros**: gerados por síntese em código feito para o projeto, sem direitos autorais de terceiros (OGG Vorbis, 44,1 kHz). O som de digitação dos diálogos (`Assets/Resources/Audio/SFX/typewriter_*.wav`): *origem e licença a confirmar pelos autores.*
+- **Uso de inteligência artificial**: parte da arte foi feita com ferramentas de IA. A imagem do Prof Byte foi gerada no ChatGPT (OpenAI). Outras 101 imagens, a maioria de interface, foram fornecidas pelo Claude (Anthropic), que pode tê-las criado ou modificado, segundo o registro gravado nos próprios arquivos.
+- **Demais sprites e tilesets** (`Assets/Images/Packs`, `Assets/Art`, `Assets/Anim`): *origem e licença a confirmar pelos autores.*
 - **Fontes**: [Baloo 2](https://github.com/EkType/Baloo2), [Nunito](https://github.com/googlefonts/nunito), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) e [Liberation Sans](https://github.com/liberationfonts/liberation-fonts), todas sob a SIL Open Font License 1.1. Os textos das licenças estão em [`docs/licencas`](docs/licencas) e, no caso da Liberation Sans, junto da fonte em `Assets/TextMesh Pro/Fonts`.
+
+O [inventário de créditos](docs/creditos.md) detalha cada pasta: o que tem origem comprovada e o que falta confirmar.
 
 ## Licença
 
