@@ -189,6 +189,9 @@ public class HudLicao : MonoBehaviour, IDialogueListener
         {
             bolhaVida.anchoredPosition = PosicaoAcimaDoJogador();
         }
+
+        // O aviso da barra acompanha a placa de VIDA em qualquer resolução.
+        AjustarBolhaBarra();
     }
 
     private void OnVidaMudou(int atual, int max)
@@ -218,6 +221,13 @@ public class HudLicao : MonoBehaviour, IDialogueListener
         playerHealth.Invulneravel = true;
 
         CriarAvisos(vida);
+
+        // Dois quadros pro CanvasScaler aplicar a escala da tela e o LateUpdate
+        // encostar o aviso na placa de VIDA. Só então a fala começa: a caixa
+        // do Prof mede o aviso (AreaFixaNoTopo) pra passar por baixo dele.
+        yield return null;
+        yield return null;
+        AjustarBolhaBarra();
 
         // Se algum outro diálogo estiver na tela, espera ele acabar.
         while (DialogueManager.IsAnyDialogueActive)
@@ -410,16 +420,49 @@ public class HudLicao : MonoBehaviour, IDialogueListener
         }
 
         var raiz = (RectTransform)avisos.transform;
-        // Mesma largura do HUD de VIDA: o aviso fala da barra e não passa da caixa dela.
-        bolhaBarra = CriarBolha(raiz, "Barra", texto, cor, new Vector2(LarguraDaBarra(raiz, 460f), 48f), 24);
+        float larguraBarra = LarguraDaBarra(raiz, 460f);
+        bolhaBarra = CriarBolha(raiz, "Barra", texto, cor, new Vector2(larguraBarra, AlturaBolhaBarra), FonteBolhaBarra);
         bolhaBarra.pivot = new Vector2(0f, 1f);
-        // Folga dos lados: na largura do HUD o texto encostava na borda.
         if (bolhaBarra.GetComponentInChildren<TMP_Text>() is TMP_Text textoBolha)
         {
+            // Tamanho fixo e legível: presa na largura do HUD de VIDA, a fonte
+            // encolhia até ficar minúscula. A caixa cresce pro texto caber.
+            textoBolha.enableAutoSizing = false;
+            textoBolha.fontSize = FonteBolhaBarra;
             textoBolha.margin = new Vector4(10f, 0f, 10f, 0f);
+            if (cor != VidaUI.Verde) textoBolha.color = VidaUI.Texto;
+            larguraTextoBarra = textoBolha.GetPreferredValues(texto, Mathf.Infinity, Mathf.Infinity).x + 48f;
         }
+        AjustarBolhaBarra();
+
+        // Painel fixo do topo, como a placa de VIDA: quando a caixa do Prof
+        // sobe pro canto de cima, ela passa por baixo do aviso em vez de
+        // escondê-lo. Sem o "pop" de entrada, porque a caixa mede o aviso
+        // na hora em que a fala começa (com escala 0 ele não contaria).
+        bolhaBarra.gameObject.AddComponent<AreaFixaNoTopo>();
+    }
+
+    private const float FonteBolhaBarra = 22f;
+    private const float AlturaBolhaBarra = 46f;
+    private float larguraTextoBarra;
+
+    /// <summary>
+    /// Encosta o aviso embaixo da placa de VIDA, com a largura dela (ou a do
+    /// texto, se for maior). Roda de novo a cada quadro (LateUpdate): o
+    /// Canvas dos avisos nasce com escala 1 e o CanvasScaler só aplica a
+    /// escala da tela no quadro seguinte. Medido só na criação, fora de
+    /// 1920x1080 o aviso ia parar no meio da tela, pequeno.
+    /// </summary>
+    private void AjustarBolhaBarra()
+    {
+        if (bolhaBarra == null || avisos == null)
+        {
+            return;
+        }
+
+        var raiz = (RectTransform)avisos.transform;
+        bolhaBarra.sizeDelta = new Vector2(Mathf.Max(LarguraDaBarra(raiz, 460f), larguraTextoBarra), AlturaBolhaBarra);
         bolhaBarra.anchoredPosition = PosicaoAbaixoDaBarra(raiz);
-        StartCoroutine(Pular(bolhaBarra));
     }
 
     private static RectTransform CriarBolha(RectTransform raiz, string nome, string texto, Color cor, Vector2 tamanho, float fonte)

@@ -9172,7 +9172,7 @@ MonoBehaviour:
   displayName: Plataforma Falsa
   description: Escolha o que acontece quando o jogador pisar nela.
   allowedActions: 0700000001000000
-  allowedConsequences: 0a0000000b000000140000001500000019000000
+  allowedConsequences: 0a0000000b0000001400000015000000
   requiredItem: {fileID: 0}
   launchVelocity: {x: 0, y: 16}
   doorToOpen: {fileID: 0}
@@ -74266,7 +74266,7 @@ MonoBehaviour:
   displayName: Plataforma Falsa
   description: Escolha o que acontece quando o jogador pisar nela.
   allowedActions: 0700000001000000
-  allowedConsequences: 0a0000000b000000140000001500000019000000
+  allowedConsequences: 0a0000000b0000001400000015000000
   requiredItem: {fileID: 0}
   launchVelocity: {x: 0, y: 16}
   doorToOpen: {fileID: 0}
@@ -102555,7 +102555,7 @@ MonoBehaviour:
   displayName: Plataforma Falsa
   description: Escolha o que acontece quando o jogador pisar nela.
   allowedActions: 0700000001000000
-  allowedConsequences: 0a0000000b000000140000001500000019000000
+  allowedConsequences: 0a0000000b0000001400000015000000
   requiredItem: {fileID: 0}
   launchVelocity: {x: 0, y: 16}
   doorToOpen: {fileID: 0}

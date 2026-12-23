@@ -39,8 +39,23 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private Vector2 minPosition;
     [SerializeField] private Vector2 maxPosition;
 
+    [Header("Enquadramento de sala (CameraZona)")]
+    [Tooltip("Tempo aproximado (em segundos) para a câmera ir até o enquadramento de uma CameraZona (posição e zoom) e para voltar dele. Maior que o smoothTime, para a abertura do zoom ficar suave.")]
+    [SerializeField] private float smoothTimeZona = 0.6f;
+
     private Vector3 velocity;
     private float lockedY;
+
+    // Zona de câmera (ex.: sala das alavancas da Animacao): enquanto houver
+    // uma, a câmera enquadra a sala inteira em vez de seguir o alvo.
+    private Camera cam;
+    private float tamanhoBase;
+    private float velocidadeTamanho;
+    private CameraZona zona;
+    private bool voltandoDaZona;
+
+    /// <summary>Transform que a câmera persegue (a CameraZona confere se ele está dentro dela).</summary>
+    public Transform Alvo => target;
 
     private void Awake()
     {
@@ -48,6 +63,9 @@ public class CameraFollow : MonoBehaviour
         // estava posicionada na cena, usada como trava quando followVertical
         // estiver desmarcado (em vez de "correr atrás" da altura do alvo).
         lockedY = transform.position.y;
+
+        cam = GetComponent<Camera>();
+        tamanhoBase = cam != null ? cam.orthographicSize : 5f;
 
         if (target == null)
         {
@@ -66,8 +84,66 @@ public class CameraFollow : MonoBehaviour
             return;
         }
 
+        if (zona != null)
+        {
+            // Na zona os limites do cenário não valem: quem decide o que aparece é a sala.
+            Vector3 centro = new Vector3(zona.Centro.x, zona.Centro.y, transform.position.z);
+            transform.position = Vector3.SmoothDamp(transform.position, centro, ref velocity, smoothTimeZona, maxSpeed);
+            AjustarTamanho(zona.TamanhoPara(cam != null ? cam.aspect : 16f / 9f));
+            return;
+        }
+
+        if (voltandoDaZona)
+        {
+            // Saindo da zona: volta para o alvo (já dentro dos limites) e para o
+            // tamanho de antes no mesmo ritmo da entrada, sem tranco.
+            transform.position = Vector3.SmoothDamp(transform.position, ClampToBounds(DesiredPosition()), ref velocity, smoothTimeZona, maxSpeed);
+            if (AjustarTamanho(tamanhoBase))
+            {
+                voltandoDaZona = false;
+            }
+            return;
+        }
+
         Vector3 smoothed = Vector3.SmoothDamp(transform.position, DesiredPosition(), ref velocity, smoothTime, maxSpeed);
         transform.position = ClampToBounds(smoothed);
+    }
+
+    /// <summary>Leva o tamanho ortográfico até <paramref name="alvo"/>; true quando chegou.</summary>
+    private bool AjustarTamanho(float alvo)
+    {
+        if (cam == null || !cam.orthographic)
+        {
+            return true;
+        }
+
+        cam.orthographicSize = Mathf.SmoothDamp(cam.orthographicSize, alvo, ref velocidadeTamanho, smoothTimeZona);
+        if (Mathf.Abs(cam.orthographicSize - alvo) < 0.005f)
+        {
+            cam.orthographicSize = alvo;
+            velocidadeTamanho = 0f;
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>A CameraZona avisa que o alvo entrou nela: a câmera passa a enquadrar a sala.</summary>
+    public void EntrarZona(CameraZona novaZona)
+    {
+        zona = novaZona;
+        voltandoDaZona = false;
+    }
+
+    /// <summary>A CameraZona avisa que o alvo saiu: a câmera volta a seguir o alvo e ao tamanho de antes.</summary>
+    public void SairZona(CameraZona antiga)
+    {
+        if (zona != antiga)
+        {
+            return;
+        }
+
+        zona = null;
+        voltandoDaZona = true;
     }
 
     private Vector3 DesiredPosition()
