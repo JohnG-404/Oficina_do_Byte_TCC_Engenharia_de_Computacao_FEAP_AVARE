@@ -15,7 +15,9 @@ Parte da arte do jogo foi feita com ferramentas de IA:
 - **ChatGPT (OpenAI):** a imagem do Prof Byte (`Assets/Images/portuduun.png`).
 - **Claude (Anthropic):** 101 imagens, a maioria de interface, fornecidas pelo Claude, que pode tê-las criado ou modificado.
 
-A informação vem do registro gravado nos próprios arquivos, explicado na seção [Arte](#arte). Ela não cobre as imagens sem registro, que ainda dependem da confirmação dos autores.
+- **Claude (Anthropic):** o código que sintetiza as 8 músicas e os 24 efeitos em OGG ([`Ferramentas/audio`](../Ferramentas/audio)).
+
+A informação sobre as imagens vem do registro gravado nos próprios arquivos, explicado na seção [Arte](#arte). Ela não cobre as imagens sem registro, que ainda dependem da confirmação dos autores.
 
 ## Fontes
 
@@ -65,7 +67,7 @@ Vêm com o pacote da Unity, em `Assets/TextMesh Pro`.
 
 | Arquivos | Origem encontrada | Situação |
 |---|---|---|
-| `Assets/Resources/Audio/Musicas` (8 OGG) e `Efeitos` (24 OGG) | O README informa síntese em código feito para o projeto. Os arquivos foram gravados com a biblioteca `libsndfile`, o que é compatível, mas o gerador não está no repositório. | Confirmar com os autores |
+| `Assets/Resources/Audio/Musicas` (8 OGG) e `Efeitos` (24 OGG) | Síntese em código, escrito com o Claude (Anthropic) para o projeto, em [`Ferramentas/audio`](../Ferramentas/audio). O código gera de novo os 32 arquivos com o mesmo áudio (`python Ferramentas/audio/gerar.py`). Não usa amostras de terceiros. | Comprovado |
 | `Assets/Resources/Audio/SFX/typewriter_*.wav` (4 WAV) | Nenhuma: os arquivos não têm metadados. | Confirmar com os autores |
 
 ## Perguntas para os autores
@@ -76,4 +78,3 @@ Vêm com o pacote da Unity, em `Assets/TextMesh Pro`.
 4. **Prof Byte** (`portuduun.png`): quem gerou a imagem, e em qual conta do ChatGPT?
 5. **Imagens com credencial da Anthropic**: foram criadas com o Claude ou só editadas por ele a partir de arte de vocês?
 6. **`typewriter_*.wav`**: foi gerado por código ou baixado? De onde?
-7. **Músicas e efeitos**: o código que gerou os sons ainda existe? Quem o fez?
