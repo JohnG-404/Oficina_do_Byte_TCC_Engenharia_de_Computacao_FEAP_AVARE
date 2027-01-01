@@ -1,6 +1,6 @@
 # Inventário de créditos e licenças
 
-Levantamento de 23/12/2026, sobre a versão 1.6. A coluna **Situação** separa o que tem prova do que depende dos autores.
+Levantamento de 23/12/2026, sobre a versão 1.6. A coluna **Situação** separa o que tem prova do que depende dos autores. A lista arquivo por arquivo do que falta está em [`arte-e-sons-sem-origem.md`](arte-e-sons-sem-origem.md).
 
 - **Comprovado**: a origem e a licença aparecem no próprio arquivo ou na fonte oficial.
 - **Origem indicada**: o arquivo traz um registro da ferramenta usada, mas a autoria e os termos ainda precisam ser confirmados.
