@@ -1,23 +1,24 @@
 # Inventário de créditos e licenças
 
-Levantamento de 23/12/2026, sobre a versão 1.6. A coluna **Situação** separa o que tem prova do que depende dos autores.
+Levantamento de 23/12/2026, sobre a versão 1.6. A coluna **Situação** separa o que tem prova do que depende dos autores. A lista arquivo por arquivo do que falta está em [`arte-e-sons-sem-origem.md`](arte-e-sons-sem-origem.md).
 
 - **Comprovado**: a origem e a licença aparecem no próprio arquivo ou na fonte oficial.
 - **Origem indicada**: o arquivo traz um registro da ferramenta usada, mas a autoria e os termos ainda precisam ser confirmados.
+- **Declarado pelos autores**: um dos autores informou a origem (31/12/2026), sem prova no arquivo.
 - **Confirmar com os autores**: não há registro de origem no arquivo nem no projeto.
 
 "Em uso" conta os arquivos citados por cenas, prefabs ou assets. Arquivos carregados por código não entram na conta.
 
 ## Uso de inteligência artificial
 
-Parte da arte do jogo foi feita com ferramentas de IA:
+Segundo um dos autores (31/12/2026), **toda a arte do jogo foi feita com IA**. A ferramenta de cada imagem não foi informada. O que os próprios arquivos registram:
 
 - **ChatGPT (OpenAI):** a imagem do Prof Byte (`Assets/Images/portuduun.png`).
 - **Claude (Anthropic):** 101 imagens, a maioria de interface, fornecidas pelo Claude, que pode tê-las criado ou modificado.
 
 - **Claude (Anthropic):** o código que sintetiza as 8 músicas e os 24 efeitos em OGG ([`Ferramentas/audio`](../Ferramentas/audio)).
 
-A informação sobre as imagens vem do registro gravado nos próprios arquivos, explicado na seção [Arte](#arte). Ela não cobre as imagens sem registro, que ainda dependem da confirmação dos autores.
+A informação sobre as imagens vem do registro gravado nos próprios arquivos, explicado na seção [Arte](#arte). Nas imagens sem registro, a origem em IA vem só da declaração do autor.
 
 ## Fontes
 
@@ -43,23 +44,23 @@ Vêm com o pacote da Unity, em `Assets/TextMesh Pro`.
 
 | Pasta | Imagens PNG em uso | Origem encontrada | Autor e licença | Situação |
 |---|---|---|---|---|
-| `Assets/Images/Packs/Metal` | 0 de 19 | Nenhuma | — | Confirmar com os autores |
-| `Assets/Images/Packs/Terra` | 0 de 19 | Nenhuma | — | Confirmar com os autores |
-| `Assets/Images/Packs/Tijolo` | 0 de 19 | Nenhuma | — | Confirmar com os autores |
-| `Assets/Images/Packs/TileComplete` | 0 de 144 | Nenhuma | — | Confirmar com os autores |
-| `Assets/Images/Packs/Tecno` | 30 de 35 | Nenhuma | — | Confirmar com os autores |
-| `Assets/Images/Packs/UI` | 10 de 149 | Nenhuma | — | Confirmar com os autores |
-| `Assets/Images/Tiles Cena Sprites` (água, areia, gelo, pedra branca, terra e grama) | 0 de 135 | Nenhuma | — | Confirmar com os autores |
-| `Assets/Images/EditorKit` | parte dos arquivos | 7 imagens de `cenario` com credencial da Anthropic; as demais têm versão SVG ou nenhum registro | — | Origem indicada nas 7; confirmar as demais |
+| `Assets/Images/Packs/Metal` | 0 de 19 | Nenhuma | — | Declarado pelos autores: feito com IA |
+| `Assets/Images/Packs/Terra` | 0 de 19 | Nenhuma | — | Declarado pelos autores: feito com IA |
+| `Assets/Images/Packs/Tijolo` | 0 de 19 | Nenhuma | — | Declarado pelos autores: feito com IA |
+| `Assets/Images/Packs/TileComplete` | 0 de 144 | Nenhuma | — | Declarado pelos autores: feito com IA |
+| `Assets/Images/Packs/Tecno` | 30 de 35 | Nenhuma | — | Declarado pelos autores: feito com IA |
+| `Assets/Images/Packs/UI` | 10 de 149 | Nenhuma | — | Declarado pelos autores: feito com IA |
+| `Assets/Images/Tiles Cena Sprites` (água, areia, gelo, pedra branca, terra e grama) | 0 de 135 | Nenhuma | — | Declarado pelos autores: feito com IA |
+| `Assets/Images/EditorKit` | parte dos arquivos | 7 imagens de `cenario` com credencial da Anthropic; as demais têm versão SVG ou nenhum registro | — | Origem indicada nas 7; as demais: declarado pelos autores (IA) |
 | `Assets/Images/portuduun.png` (Prof Byte) | em uso | Credencial da OpenAI: criada no ChatGPT (GPT-4o), marcada como mídia gerada por IA | Termos da OpenAI, a conferir | Origem indicada |
 | `Assets/Art/UI/Icone/icone_jogo.png` | em uso | Credencial da Anthropic; mostra o Prof Byte | — | Origem indicada |
-| `Assets/Art/UI/Sprites` | 73 de 77 | 70 imagens com credencial da Anthropic | — | Origem indicada nas 70; confirmar as demais |
-| `Assets/Art/UI/Aplicacao` | 5 de 6 | 5 imagens com credencial da Anthropic | — | Origem indicada nas 5; confirmar a outra |
+| `Assets/Art/UI/Sprites` | 73 de 77 | 70 imagens com credencial da Anthropic | — | Origem indicada nas 70; as demais: declarado pelos autores (IA) |
+| `Assets/Art/UI/Aplicacao` | 5 de 6 | 5 imagens com credencial da Anthropic | — | Origem indicada nas 5; a outra: declarado pelos autores (IA) |
 | `Assets/Art/UI/Dica` | 5 de 5 | 5 imagens com credencial da Anthropic | — | Origem indicada |
 | `Assets/Images/InteracaoVida` | 13 de 13 | 13 imagens com credencial da Anthropic | — | Origem indicada |
-| `Assets/Art/Personagens`, `Assets/Art/IA`, `Assets/Art/Aplicacao`, `Assets/Art/TemaLab`, `Assets/Art/UI/Backgrounds` | quase todas | Nenhuma | — | Confirmar com os autores |
-| `Assets/Anim` (jogador, moeda, cartão, alavanca, lâmpada e outros) | a maioria | Nenhuma | — | Confirmar com os autores |
-| `Assets/Images/player`, `Interação`, `PassagemBaixa`, `Scene_Col_Rig`, `Trap` | parte | Nenhuma | — | Confirmar com os autores |
+| `Assets/Art/Personagens`, `Assets/Art/IA`, `Assets/Art/Aplicacao`, `Assets/Art/TemaLab`, `Assets/Art/UI/Backgrounds` | quase todas | Nenhuma | — | Declarado pelos autores: feito com IA |
+| `Assets/Anim` (jogador, moeda, cartão, alavanca, lâmpada e outros) | a maioria | Nenhuma | — | Declarado pelos autores: feito com IA |
+| `Assets/Images/player`, `Interação`, `PassagemBaixa`, `Scene_Col_Rig`, `Trap` | parte | Nenhuma | — | Declarado pelos autores: feito com IA |
 
 **O que é a credencial.** Ela é um registro assinado (padrão C2PA) gravado dentro da imagem. A da OpenAI afirma que a imagem foi criada por IA. A da Anthropic diz apenas que o Claude forneceu o arquivo a pedido de um usuário e *pode* ter criado ou modificado o conteúdo. Ela não prova a autoria do desenho.
 
@@ -72,9 +73,6 @@ Vêm com o pacote da Unity, em `Assets/TextMesh Pro`.
 
 ## Perguntas para os autores
 
-1. **Tilesets** (`Metal`, `Terra`, `Tijolo`, `TileComplete`, `Tecno` e `Tiles Cena Sprites`): quem fez, com qual ferramenta, ou de qual site e página vieram?
-2. **Interface** (`Packs/UI` e `EditorKit`): mesma pergunta.
-3. **Personagens e animações** (`Art/Personagens`, `Anim`, `Images/player`): foram desenhados por vocês, encomendados ou gerados?
-4. **Prof Byte** (`portuduun.png`): quem gerou a imagem, e em qual conta do ChatGPT?
-5. **Imagens com credencial da Anthropic**: foram criadas com o Claude ou só editadas por ele a partir de arte de vocês?
-6. **`typewriter_*.wav`**: foi gerado por código ou baixado? De onde?
+1. **Ferramentas de IA**: quais foram usadas nas imagens sem registro, para conferir os termos de cada uma?
+2. **Pastas com cara de pacote** (`Assets/Images/Packs` e `Tiles Cena Sprites`): confirmar que nenhuma veio de um pacote ou site de terceiros.
+3. **`typewriter_*.wav`**: foi gerado por código, feito com IA ou baixado? De onde?
