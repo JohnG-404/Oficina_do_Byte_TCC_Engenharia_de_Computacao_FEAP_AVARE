@@ -1,12 +1,12 @@
 # Arte e sons sem origem conhecida
 
-Lista arquivo por arquivo, sobre a versão 1.6, para os autores responderem de onde veio cada um. O resumo por pasta e as licenças estão em [`creditos.md`](creditos.md).
+Lista arquivo por arquivo, sobre a versão 1.6, do que não tem registro de origem gravado.
+
+**Atualização de 31/12/2026:** um dos autores informou que toda a arte foi feita com IA, sem dizer a ferramenta. Isso vale para as imagens abaixo. **Os 4 sons `typewriter_*.wav` continuam pendentes.** O resumo por pasta e as licenças estão em [`creditos.md`](creditos.md).
 
 Entram aqui os arquivos de imagem e som sem registro de origem gravado neles. Ficam de fora as imagens com credencial da Anthropic ou da OpenAI, as músicas e os efeitos em OGG e os exemplos do TextMesh Pro. Estar nesta lista não quer dizer que o arquivo é de terceiros, só que não há prova no repositório.
 
 **Uso:** "sim" é citado por cena, prefab, animação ou asset; "carregado por código" está numa pasta `Resources`; "não encontrado" não tem citação, mas pode ser usado por uma ferramenta do Editor.
-
-Para responder, basta dizer a origem por pasta (ex.: "`Packs/Tecno`: pacote X do site Y" ou "desenhado por nós") e apontar as exceções.
 
 **Total:** 4 sons e 1199 imagens.
 
@@ -21,79 +21,79 @@ Para responder, basta dizer a origem por pasta (ex.: "`Packs/Tecno`: pacote X do
 
 ## Imagens
 
-| Pasta | Arquivos | Em uso ou por código | Origem (preencher) |
+| Pasta | Arquivos | Em uso ou por código | Origem |
 |---|---|---|---|
-| [`Assets/Anim/Alavanca`](#pasta-1) | 15 | 0 | |
-| [`Assets/Anim/Card`](#pasta-2) | 9 | 8 | |
-| [`Assets/Anim/FaseAnimacao/Lampada`](#pasta-3) | 17 | 17 | |
-| [`Assets/Anim/Jumppad`](#pasta-4) | 9 | 8 | |
-| [`Assets/Anim/Laser`](#pasta-5) | 4 | 4 | |
-| [`Assets/Anim/Moeda`](#pasta-6) | 12 | 10 | |
-| [`Assets/Anim/Player/Jump`](#pasta-7) | 7 | 0 | |
-| [`Assets/Anim/Player/Run`](#pasta-8) | 7 | 0 | |
-| [`Assets/Anim/Player/Visor/crouch`](#pasta-9) | 5 | 5 | |
-| [`Assets/Anim/Player/Visor/crouch_walk`](#pasta-10) | 4 | 4 | |
-| [`Assets/Anim/Player/Visor/fall`](#pasta-11) | 2 | 2 | |
-| [`Assets/Anim/Player/Visor/hurt`](#pasta-12) | 6 | 6 | |
-| [`Assets/Anim/Player/Visor/idle`](#pasta-13) | 8 | 8 | |
-| [`Assets/Anim/Player/Visor/jump`](#pasta-14) | 4 | 4 | |
-| [`Assets/Anim/Player/Visor/land`](#pasta-15) | 4 | 4 | |
-| [`Assets/Anim/Player/Visor/run`](#pasta-16) | 6 | 6 | |
-| [`Assets/Anim/Player/Visor/victory`](#pasta-17) | 6 | 6 | |
-| [`Assets/Anim/TutorialAnim/Alavanca`](#pasta-18) | 10 | 10 | |
-| [`Assets/Anim/TutorialAnim/Bateria`](#pasta-19) | 6 | 6 | |
-| [`Assets/Anim/TutorialAnim/Cartao`](#pasta-20) | 6 | 6 | |
-| [`Assets/Anim/TutorialAnim/CorridaEsquerda`](#pasta-21) | 3 | 0 | |
-| [`Assets/Anim/TutorialAnim/Jumppad`](#pasta-22) | 1 | 1 | |
-| [`Assets/Anim/TutorialAnim/Lampada`](#pasta-23) | 6 | 6 | |
-| [`Assets/Anim/TutorialAnim/Laser`](#pasta-24) | 1 | 1 | |
-| [`Assets/Anim/TutorialAnim/Porta`](#pasta-25) | 6 | 6 | |
-| [`Assets/Anim/TutorialAnim/Pulo`](#pasta-26) | 5 | 4 | |
-| [`Assets/Anim/TutorialAnim/UI`](#pasta-27) | 8 | 8 | |
-| [`Assets/Art/Aplicacao`](#pasta-28) | 3 | 1 | |
-| [`Assets/Art/IA`](#pasta-29) | 1 | 1 | |
-| [`Assets/Art/Personagens/NPC_IA`](#pasta-30) | 28 | 28 | |
-| [`Assets/Art/TemaLab`](#pasta-31) | 1 | 1 | |
-| [`Assets/Art/UI/Aplicacao`](#pasta-32) | 1 | 0 | |
-| [`Assets/Art/UI/Backgrounds`](#pasta-33) | 2 | 2 | |
-| [`Assets/Art/UI/Sprites`](#pasta-34) | 7 | 7 | |
-| [`Assets/Images`](#pasta-35) | 2 | 1 | |
-| [`Assets/Images/EditorKit/botoes`](#pasta-36) | 55 | 0 | |
-| [`Assets/Images/EditorKit/cenario`](#pasta-37) | 57 | 10 | |
-| [`Assets/Images/EditorKit/icones/categorias`](#pasta-38) | 33 | 33 | |
-| [`Assets/Images/EditorKit/icones/componentes`](#pasta-39) | 108 | 2 | |
-| [`Assets/Images/EditorKit/icones/interface`](#pasta-40) | 76 | 3 | |
-| [`Assets/Images/EditorKit/pecas`](#pasta-41) | 68 | 13 | |
-| [`Assets/Images/Interação`](#pasta-42) | 12 | 1 | |
-| [`Assets/Images/Packs/Metal`](#pasta-43) | 19 | 0 | |
-| [`Assets/Images/Packs/Tecno`](#pasta-44) | 35 | 30 | |
-| [`Assets/Images/Packs/Terra`](#pasta-45) | 19 | 0 | |
-| [`Assets/Images/Packs/Tijolo`](#pasta-46) | 19 | 0 | |
-| [`Assets/Images/Packs/TileComplete/01_terreno_painel`](#pasta-47) | 47 | 0 | |
-| [`Assets/Images/Packs/TileComplete/02_terreno_liso`](#pasta-48) | 47 | 0 | |
-| [`Assets/Images/Packs/TileComplete/03_estrutura_clara`](#pasta-49) | 16 | 0 | |
-| [`Assets/Images/Packs/TileComplete/04_declives`](#pasta-50) | 13 | 0 | |
-| [`Assets/Images/Packs/TileComplete/05_plataforma_fina`](#pasta-51) | 7 | 0 | |
-| [`Assets/Images/Packs/TileComplete/06_variacoes`](#pasta-52) | 14 | 0 | |
-| [`Assets/Images/Packs/UI/atlas`](#pasta-53) | 1 | 0 | |
-| [`Assets/Images/Packs/UI/bars`](#pasta-54) | 12 | 0 | |
-| [`Assets/Images/Packs/UI/buttons`](#pasta-55) | 38 | 3 | |
-| [`Assets/Images/Packs/UI/icons`](#pasta-56) | 48 | 2 | |
-| [`Assets/Images/Packs/UI/icons/svg`](#pasta-57) | 16 | 0 | |
-| [`Assets/Images/Packs/UI/panels`](#pasta-58) | 6 | 1 | |
-| [`Assets/Images/Packs/UI/widgets`](#pasta-59) | 44 | 4 | |
-| [`Assets/Images/PassagemBaixa`](#pasta-60) | 2 | 2 | |
-| [`Assets/Images/Scene_Col_Rig`](#pasta-61) | 8 | 4 | |
-| [`Assets/Images/Tiles Cena Sprites/tileset_agua`](#pasta-62) | 27 | 0 | |
-| [`Assets/Images/Tiles Cena Sprites/tileset_areia`](#pasta-63) | 27 | 0 | |
-| [`Assets/Images/Tiles Cena Sprites/tileset_gelo`](#pasta-64) | 27 | 0 | |
-| [`Assets/Images/Tiles Cena Sprites/tileset_pedra_branca`](#pasta-65) | 27 | 0 | |
-| [`Assets/Images/Tiles Cena Sprites/tileset_terra_grama`](#pasta-66) | 27 | 0 | |
-| [`Assets/Images/Trap`](#pasta-67) | 4 | 3 | |
-| [`Assets/Images/Trap/Vida`](#pasta-68) | 3 | 2 | |
-| [`Assets/Images/player`](#pasta-69) | 6 | 2 | |
-| [`Assets/Resources/IACerebro`](#pasta-70) | 8 | 8 | |
-| [`Instalador`](#pasta-71) | 1 | 0 | |
+| [`Assets/Anim/Alavanca`](#pasta-1) | 15 | 0 | IA (declarado) |
+| [`Assets/Anim/Card`](#pasta-2) | 9 | 8 | IA (declarado) |
+| [`Assets/Anim/FaseAnimacao/Lampada`](#pasta-3) | 17 | 17 | IA (declarado) |
+| [`Assets/Anim/Jumppad`](#pasta-4) | 9 | 8 | IA (declarado) |
+| [`Assets/Anim/Laser`](#pasta-5) | 4 | 4 | IA (declarado) |
+| [`Assets/Anim/Moeda`](#pasta-6) | 12 | 10 | IA (declarado) |
+| [`Assets/Anim/Player/Jump`](#pasta-7) | 7 | 0 | IA (declarado) |
+| [`Assets/Anim/Player/Run`](#pasta-8) | 7 | 0 | IA (declarado) |
+| [`Assets/Anim/Player/Visor/crouch`](#pasta-9) | 5 | 5 | IA (declarado) |
+| [`Assets/Anim/Player/Visor/crouch_walk`](#pasta-10) | 4 | 4 | IA (declarado) |
+| [`Assets/Anim/Player/Visor/fall`](#pasta-11) | 2 | 2 | IA (declarado) |
+| [`Assets/Anim/Player/Visor/hurt`](#pasta-12) | 6 | 6 | IA (declarado) |
+| [`Assets/Anim/Player/Visor/idle`](#pasta-13) | 8 | 8 | IA (declarado) |
+| [`Assets/Anim/Player/Visor/jump`](#pasta-14) | 4 | 4 | IA (declarado) |
+| [`Assets/Anim/Player/Visor/land`](#pasta-15) | 4 | 4 | IA (declarado) |
+| [`Assets/Anim/Player/Visor/run`](#pasta-16) | 6 | 6 | IA (declarado) |
+| [`Assets/Anim/Player/Visor/victory`](#pasta-17) | 6 | 6 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/Alavanca`](#pasta-18) | 10 | 10 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/Bateria`](#pasta-19) | 6 | 6 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/Cartao`](#pasta-20) | 6 | 6 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/CorridaEsquerda`](#pasta-21) | 3 | 0 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/Jumppad`](#pasta-22) | 1 | 1 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/Lampada`](#pasta-23) | 6 | 6 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/Laser`](#pasta-24) | 1 | 1 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/Porta`](#pasta-25) | 6 | 6 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/Pulo`](#pasta-26) | 5 | 4 | IA (declarado) |
+| [`Assets/Anim/TutorialAnim/UI`](#pasta-27) | 8 | 8 | IA (declarado) |
+| [`Assets/Art/Aplicacao`](#pasta-28) | 3 | 1 | IA (declarado) |
+| [`Assets/Art/IA`](#pasta-29) | 1 | 1 | IA (declarado) |
+| [`Assets/Art/Personagens/NPC_IA`](#pasta-30) | 28 | 28 | IA (declarado) |
+| [`Assets/Art/TemaLab`](#pasta-31) | 1 | 1 | IA (declarado) |
+| [`Assets/Art/UI/Aplicacao`](#pasta-32) | 1 | 0 | IA (declarado) |
+| [`Assets/Art/UI/Backgrounds`](#pasta-33) | 2 | 2 | IA (declarado) |
+| [`Assets/Art/UI/Sprites`](#pasta-34) | 7 | 7 | IA (declarado) |
+| [`Assets/Images`](#pasta-35) | 2 | 1 | IA (declarado) |
+| [`Assets/Images/EditorKit/botoes`](#pasta-36) | 55 | 0 | IA (declarado) |
+| [`Assets/Images/EditorKit/cenario`](#pasta-37) | 57 | 10 | IA (declarado) |
+| [`Assets/Images/EditorKit/icones/categorias`](#pasta-38) | 33 | 33 | IA (declarado) |
+| [`Assets/Images/EditorKit/icones/componentes`](#pasta-39) | 108 | 2 | IA (declarado) |
+| [`Assets/Images/EditorKit/icones/interface`](#pasta-40) | 76 | 3 | IA (declarado) |
+| [`Assets/Images/EditorKit/pecas`](#pasta-41) | 68 | 13 | IA (declarado) |
+| [`Assets/Images/Interação`](#pasta-42) | 12 | 1 | IA (declarado) |
+| [`Assets/Images/Packs/Metal`](#pasta-43) | 19 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/Tecno`](#pasta-44) | 35 | 30 | IA (declarado) |
+| [`Assets/Images/Packs/Terra`](#pasta-45) | 19 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/Tijolo`](#pasta-46) | 19 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/TileComplete/01_terreno_painel`](#pasta-47) | 47 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/TileComplete/02_terreno_liso`](#pasta-48) | 47 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/TileComplete/03_estrutura_clara`](#pasta-49) | 16 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/TileComplete/04_declives`](#pasta-50) | 13 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/TileComplete/05_plataforma_fina`](#pasta-51) | 7 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/TileComplete/06_variacoes`](#pasta-52) | 14 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/UI/atlas`](#pasta-53) | 1 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/UI/bars`](#pasta-54) | 12 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/UI/buttons`](#pasta-55) | 38 | 3 | IA (declarado) |
+| [`Assets/Images/Packs/UI/icons`](#pasta-56) | 48 | 2 | IA (declarado) |
+| [`Assets/Images/Packs/UI/icons/svg`](#pasta-57) | 16 | 0 | IA (declarado) |
+| [`Assets/Images/Packs/UI/panels`](#pasta-58) | 6 | 1 | IA (declarado) |
+| [`Assets/Images/Packs/UI/widgets`](#pasta-59) | 44 | 4 | IA (declarado) |
+| [`Assets/Images/PassagemBaixa`](#pasta-60) | 2 | 2 | IA (declarado) |
+| [`Assets/Images/Scene_Col_Rig`](#pasta-61) | 8 | 4 | IA (declarado) |
+| [`Assets/Images/Tiles Cena Sprites/tileset_agua`](#pasta-62) | 27 | 0 | IA (declarado) |
+| [`Assets/Images/Tiles Cena Sprites/tileset_areia`](#pasta-63) | 27 | 0 | IA (declarado) |
+| [`Assets/Images/Tiles Cena Sprites/tileset_gelo`](#pasta-64) | 27 | 0 | IA (declarado) |
+| [`Assets/Images/Tiles Cena Sprites/tileset_pedra_branca`](#pasta-65) | 27 | 0 | IA (declarado) |
+| [`Assets/Images/Tiles Cena Sprites/tileset_terra_grama`](#pasta-66) | 27 | 0 | IA (declarado) |
+| [`Assets/Images/Trap`](#pasta-67) | 4 | 3 | IA (declarado) |
+| [`Assets/Images/Trap/Vida`](#pasta-68) | 3 | 2 | IA (declarado) |
+| [`Assets/Images/player`](#pasta-69) | 6 | 2 | IA (declarado) |
+| [`Assets/Resources/IACerebro`](#pasta-70) | 8 | 8 | IA (declarado) |
+| [`Instalador`](#pasta-71) | 1 | 0 | IA (declarado) |
 
 <a id="pasta-1"></a>
 <details><summary><code>Assets/Anim/Alavanca</code> (15)</summary>
