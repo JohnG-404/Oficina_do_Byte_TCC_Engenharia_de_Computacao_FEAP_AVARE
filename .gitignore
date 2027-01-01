@@ -56,3 +56,4 @@ Desktop.ini
 # Backups de cena e relatórios ficam só no PC
 /SceneBackups/
 /Relatorios/
+__pycache__/
