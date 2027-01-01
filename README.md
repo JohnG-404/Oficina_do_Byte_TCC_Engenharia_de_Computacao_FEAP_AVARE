@@ -200,9 +200,9 @@ Várias telas e cenas são montadas por ferramentas do menu **Tools** no Editor 
 
 ## Créditos de arte e áudio
 
-- **Músicas e efeitos sonoros**: gerados por síntese em código escrito com o Claude (Anthropic) para o projeto, sem amostras de terceiros (OGG Vorbis, 44,1 kHz). O código está em [`Ferramentas/audio`](Ferramentas/audio). O som de digitação dos diálogos (`Assets/Resources/Audio/SFX/typewriter_*.wav`): *origem e licença a confirmar pelos autores.*
-- **Uso de inteligência artificial**: segundo um dos autores, toda a arte foi feita com IA. A imagem do Prof Byte foi gerada no ChatGPT (OpenAI). Outras 101 imagens, a maioria de interface, foram fornecidas pelo Claude (Anthropic), que pode tê-las criado ou modificado, segundo o registro gravado nos próprios arquivos.
-- **Demais sprites e tilesets** (`Assets/Images/Packs`, `Assets/Art`, `Assets/Anim`): feitos com IA segundo um dos autores; os arquivos não registram a ferramenta.
+- **Músicas e efeitos sonoros**: gerados por síntese em código escrito com o Claude (Anthropic) para o projeto, sem amostras de terceiros (OGG Vorbis, 44,1 kHz). O código está em [`Ferramentas/audio`](Ferramentas/audio). O som de digitação dos diálogos (`Assets/Resources/Audio/SFX/typewriter_*.wav`) foi feito com o Claude, segundo um dos autores.
+- **Uso de inteligência artificial**: segundo um dos autores, a arte foi feita com o Claude (Anthropic). A exceção registrada nos arquivos é a imagem do Prof Byte, gerada no ChatGPT (OpenAI). Outras 101 imagens, a maioria de interface, foram fornecidas pelo Claude (Anthropic), que pode tê-las criado ou modificado, segundo o registro gravado nos próprios arquivos.
+- **Demais sprites e tilesets** (`Assets/Images/Packs`, `Assets/Art`, `Assets/Anim`): feitos com o Claude segundo um dos autores; os arquivos não registram a ferramenta.
 - **Fontes**: [Baloo 2](https://github.com/EkType/Baloo2), [Nunito](https://github.com/googlefonts/nunito), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) e [Liberation Sans](https://github.com/liberationfonts/liberation-fonts), todas sob a SIL Open Font License 1.1. Os textos das licenças estão em [`docs/licencas`](docs/licencas) e, no caso da Liberation Sans, junto da fonte em `Assets/TextMesh Pro/Fonts`.
 
 O [inventário de créditos](docs/creditos.md) detalha cada pasta: o que tem origem comprovada e o que falta confirmar.
