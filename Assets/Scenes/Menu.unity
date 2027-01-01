@@ -5110,9 +5110,6 @@ MonoBehaviour:
   - actionName: Interact
     compositePart: 
     displayName: Interagir
-  - actionName: Sprint
-    compositePart: 
-    displayName: Correr
   - actionName: Restart
     compositePart: 
     displayName: Reiniciar fase

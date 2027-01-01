@@ -30,7 +30,6 @@ public class InputManager : MonoBehaviour
         new RebindActionInfo { actionName = "Jump", compositePart = "", displayName = "Pular" },
         new RebindActionInfo { actionName = CrouchActionName, compositePart = "", displayName = "Agachar" },
         new RebindActionInfo { actionName = "Interact", compositePart = "", displayName = "Interagir" },
-        new RebindActionInfo { actionName = "Sprint", compositePart = "", displayName = "Correr" },
         new RebindActionInfo { actionName = RestartActionName, compositePart = "", displayName = "Reiniciar fase" },
     };
 
@@ -370,6 +369,9 @@ public class InputManager : MonoBehaviour
 
         foreach (InputAction otherAction in action.actionMap.actions)
         {
+            // Nenhum script de jogador lê "Sprint": a tecla dela fica livre pras outras ações.
+            if (otherAction.name == "Sprint") continue;
+
             var bindings = otherAction.bindings;
 
             for (int i = 0; i < bindings.Count; i++)
