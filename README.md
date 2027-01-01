@@ -83,8 +83,6 @@ Teclas padrão. Todas as ações de jogo podem ser trocadas em **Configurações
 | Continuar após "Fase concluída" | Enter ou Espaço | — |
 | Puzzles de código e painéis | Mouse (arrastar e soltar as peças, clicar nas opções) | — |
 
-A ação **Correr** (Shift esquerdo) aparece na tela de Controles, mas nenhum script de jogador lê essa ação hoje.
-
 O tempo em que o jogo fica pausado ou com a janela fora de foco não conta como tempo de fase nos registros.
 
 ## Como abrir o projeto na Unity
